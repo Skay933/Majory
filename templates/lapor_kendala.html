@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Laporkan Masalah - Majory</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#2563EB",
+              "background-light": "#F3F4F6",
+              "background-dark": "#1F2937",
+            },
+            fontFamily: {
+              display: ["Roboto", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.5rem",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .form-select {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+        background-position: right 0.5rem center;
+        background-repeat: no-repeat;
+        background-size: 1.5em 1.5em;
+        padding-right: 2.5rem;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .dark .form-select {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23d1d5db' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200"
+  >
+    <header class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-50">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <div class="flex-shrink-0">
+            <a class="text-2xl font-bold text-primary" href="#">Majory</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="py-12 sm:py-16">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto">
+          <div class="text-center">
+            <h1
+              class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white"
+            >
+              Laporkan Masalah atau Beri Masukan
+            </h1>
+            <p class="mt-4 text-lg text-gray-600 dark:text-gray-400">
+              Kami menghargai bantuan Anda dalam membuat Majory lebih baik.
+              Silakan isi formulir di bawah ini.
+            </p>
+          </div>
+          <div
+            class="mt-12 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 sm:p-8"
+          >
+            <form action="{{ url_for('lapor_kendala') }}" method="POST">
+              <div class="space-y-6">
+                <div>
+                  <label
+                    class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+                    for="email"
+                  >
+                    Alamat Email
+                    <span class="text-gray-500 dark:text-gray-400"
+                      >(Opsional)</span
+                    >
+                  </label>
+                  <div class="mt-1 relative rounded-md shadow-sm">
+                    <div
+                      class="pointer-events-none absolute inset-y-0 left-0 pl-3 flex items-center"
+                    >
+                      <span class="material-icons text-gray-400">email</span>
+                    </div>
+                    <input
+                      class="block w-full rounded-md border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 dark:text-white pl-10 focus:border-primary focus:ring-primary sm:text-sm"
+                      id="email"
+                      name="email"
+                      placeholder="anda@contoh.com"
+                      type="email"
+                    />
+                  </div>
+                  <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                    Kami hanya akan menggunakan ini untuk menghubungi Anda
+                    terkait laporan Anda.
+                  </p>
+                </div>
+                <div>
+                  <label
+                    class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+                    for="description"
+                    >Deskripsi</label
+                  >
+                  <div class="mt-1">
+                    <textarea
+                      class="block w-full rounded-md border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm"
+                      id="description"
+                      name="description"
+                      placeholder="Mohon berikan detail sebanyak mungkin..."
+                      rows="6"
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-8 pt-5">
+                <div class="flex justify-end space-x-3">
+                  <!-- Tombol Reset -->
+                  <button
+                    type="reset"
+                    class="inline-flex justify-center items-center py-3 px-6 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 shadow-sm text-base font-medium rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-400 focus:ring-offset-background-light dark:focus:ring-offset-background-dark transition-colors"
+                  >
+                    <span class="material-icons mr-2">restart_alt</span>
+                    Reset
+                  </button>
+
+                  <!-- Tombol Kirim -->
+                  <button
+                    type="submit"
+                    class="inline-flex justify-center items-center py-3 px-6 border border-transparent shadow-sm text-base font-medium rounded-md text-white bg-primary hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-background-light dark:focus:ring-offset-background-dark transition-colors"
+                  >
+                    <span class="material-icons mr-2">send</span>
+                    Kirim Laporan
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="mt-12 text-center">
+            <a
+              class="w-full sm:w-auto inline-flex justify-center items-center py-3 px-8 border border-transparent shadow-sm text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors"
+              href="{{ url_for('dashboard') }}"
+              >Kembali ke Beranda</a
+            >
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

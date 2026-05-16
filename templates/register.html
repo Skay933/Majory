@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Buat Akun - Majory</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#3B82F6",
+              "background-light": "#f5f6f8",
+              "background-dark": "#101622",
+            },
+            fontFamily: { display: ["Lexend", "sans-serif"] },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+    </style>
+  </head>
+
+  <body class="font-display">
+    <div
+      class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark overflow-x-hidden"
+    >
+      <div class="flex flex-1 items-stretch justify-center">
+        <div
+          class="flex flex-col md:flex-row w-full max-w-6xl mx-auto rounded-xl shadow-lg overflow-hidden bg-white dark:bg-background-dark/50 my-10"
+        >
+          <!-- LEFT SECTION -->
+          <div
+            class="w-full md:w-1/2 bg-primary hidden md:flex flex-col items-center justify-center p-12 text-white"
+          >
+            <h2 class="font-bold text-3xl mb-4">Majory</h2>
+            <h1 class="text-white text-[32px] font-bold pb-3 pt-6">
+              Selamat datang di Majory
+            </h1>
+            <p class="text-white text-base pb-3 pt-1">
+              Temukan jurusan impianmu dan bentuk masa depanmu.
+            </p>
+
+            <div class="w-48 h-48 mt-8">
+              <div
+                class="w-full h-full bg-center bg-no-repeat bg-contain rounded-full"
+                style="
+                  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBP9nB9qwybwUL8h3RIu-weiVTeB9_57ghGHnZ1G91kk_iG7AQN5SsT4eAJ0Y_LjOUcAGTfddg82FdLl1zp1ZCTFG0yZ8vmcDvjh2UvyM_eE_wxKJoaIG2OuwUbp_CQG88m9boedzgK2pfi7H65wkPEftPcX2PbGakE_xDSKOUNEA0oQfXD9scLRZQRPvktfTPZYXxqnmVqKOjn-Okp7X_Aey3znq-kdoZItbHaPC7kC3czHEN8Z8r2doUdYK5vGS94PdkQjl6aylBm');
+                "
+              ></div>
+            </div>
+          </div>
+
+          <!-- RIGHT SECTION (REGISTER FORM) -->
+          <div
+            class="w-full md:w-1/2 flex flex-col items-center justify-center p-8 md:p-12 bg-background-light dark:bg-background-dark"
+          >
+            <div class="w-full max-w-md">
+              <h1
+                class="text-[#1F2937] dark:text-white text-[22px] font-bold pb-3 pt-5"
+              >
+                Buat Akun Baru
+              </h1>
+
+              <!-- FLASH MESSAGE -->
+              <div class="w-full space-y-2 py-2">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %} {% for category, message in messages %}
+                <div
+                  class="flex items-center gap-3 rounded-lg border {% if category == 'warning' %} border-yellow-500 bg-yellow-50 dark:bg-yellow-900/30 dark:border-yellow-600 {% elif category == 'success' %} border-green-500 bg-green-50 dark:bg-green-900/30 dark:border-green-600 {% endif %} p-3"
+                >
+                  <span class="material-symbols-outlined text-lg">
+                    {% if category == 'success' %} check_circle {% else %}
+                    warning {% endif %}
+                  </span>
+                  <p class="text-sm font-medium">{{ message }}</p>
+                </div>
+                {% endfor %} {% endif %} {% endwith %}
+              </div>
+
+              <form method="POST" action="/register">
+                <div class="flex w-full flex-col gap-4 py-3">
+                  <label>
+                    <p class="text-gray-700 dark:text-gray-300 pb-2">Email</p>
+                    <input
+                      name="email"
+                      required
+                      type="email"
+                      placeholder="Masukkan email Anda"
+                      class="form-input w-full rounded-lg border h-14 p-[15px]"
+                    />
+                  </label>
+
+                  <label>
+                    <p class="text-gray-700 dark:text-gray-300 pb-2">
+                      Username
+                    </p>
+                    <input
+                      name="user_name"
+                      required
+                      type="text"
+                      placeholder="Masukkan username Anda"
+                      class="form-input w-full rounded-lg border h-14 p-[15px]"
+                    />
+                  </label>
+
+                  <label>
+                    <p class="text-gray-700 dark:text-gray-300 pb-2">
+                      Password
+                    </p>
+                    <div class="relative">
+                      <input
+                        name="password"
+                        required
+                        type="password"
+                        placeholder="Masukkan password"
+                        class="form-input w-full rounded-lg border h-14 p-[15px] pr-12"
+                      />
+                      <button
+                        type="button"
+                        class="absolute right-4 inset-y-0 text-gray-500 dark:text-gray-400 show-pass"
+                      >
+                        <span class="material-symbols-outlined"
+                          >visibility_off</span
+                        >
+                      </button>
+                    </div>
+                  </label>
+                  <label>
+                    <p class="text-gray-700 dark:text-gray-300 pb-2">
+                      Konfirmasi Password
+                    </p>
+                    <div class="relative">
+                      <input
+                        name="confirm_password"
+                        required
+                        type="password"
+                        placeholder="Ulangi password"
+                        class="form-input w-full rounded-lg border h-14 p-[15px] pr-12"
+                      />
+                      <button
+                        type="button"
+                        class="absolute right-4 inset-y-0 text-gray-500 dark:text-gray-400 show-pass"
+                      >
+                        <span class="material-symbols-outlined"
+                          >visibility_off</span
+                        >
+                      </button>
+                    </div>
+                  </label>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full bg-primary text-white font-bold h-14 rounded-lg mt-6 hover:bg-primary/90 transition-colors"
+                >
+                  Buat Akun
+                </button>
+                <button
+                  type="reset"
+                  class="flex items-center justify-center w-full bg-gray-300 text-gray-800 font-bold h-14 rounded-lg text-base leading-normal transition-colors hover:bg-gray-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-400 font-display mt-3"
+                >
+                  Reset
+                </button>
+
+                <p
+                  class="text-[#1F2937] dark:text-gray-300 text-center text-sm pt-6"
+                >
+                  Sudah punya akun?
+                  <a href="/login" class="text-primary hover:underline"
+                    >Login</a
+                  >
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS: Show/Hide Password -->
+    <script>
+      document.querySelectorAll(".show-pass").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const input = btn.previousElementSibling;
+          input.type = input.type === "password" ? "text" : "password";
+          btn.querySelector("span").textContent =
+            input.type === "password" ? "visibility_off" : "visibility";
+        });
+      });
+
+      const form = document.querySelector("form");
+      form.addEventListener("submit", function (e) {
+        const pass = document.querySelector("input[name='password']").value;
+        const confirm = document.querySelector(
+          "input[name='confirm_password']"
+        ).value;
+
+        if (pass !== confirm) {
+          e.preventDefault(); // hentikan submit
+          alert("Password dan konfirmasi password tidak sama!");
+        }
+      });
+
+      form.addEventListener("reset", () => {
+        setTimeout(() => {
+          passwordField.type = "password";
+          togglePasswordIcon.textContent = "visibility_off";
+        }, 0);
+      });
+    </script>
+  </body>
+</html>

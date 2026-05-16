@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Majory Admin - Laporan Sistem</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3B82F6", // Updated to blue #3B82F6
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full">
+    <aside class="fixed top-0 left-0 z-50 flex h-screen w-64 flex-col border-r border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-background-dark/50">
+        <div class="flex flex-col gap-4">
+<div class="flex items-center gap-3 px-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Majory logo with abstract shapes" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC5Yus64TbGKzGrNL_wzvxgOXZXN6gxzqJVkiFA6ch7hgNFfvX2wQaGJS7ucUA8L0YDRXOzSzfA93HymxZf45OHrAkpxIomFY8KChAYon5j_5Ap_YG087NYTRPiJHYyYj1Tfv6Q1VUMHDI2FVHuxxhkjj-9xVodvD5f1X1oXDZdiZAZqp7Jtpc0DYWB0mUKnktV4qqnY1DPlzbn_lEwld5xzdCFD_wJHqJnnoboNn3vGuyoQYwpWR1tbmBko5I07G9UdVIsysKSl9Mr");'></div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-base font-medium leading-normal">Majory</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">Admin Panel</p>
+</div>
+</div>
+<nav class="mt-4 flex flex-col gap-2">
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800" href="{{ url_for('admin_dashboard') }}">
+<span class="material-symbols-outlined text-slate-800 dark:text-slate-200">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800" href="{{ url_for('admin_history') }}">
+<span class="material-symbols-outlined text-slate-800 dark:text-slate-200">history</span>
+<p class="text-sm font-medium leading-normal">Riwayat Rekomendasi</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg bg-primary/20 px-3 py-2 text-primary dark:bg-primary/30" href="{{ url_for('admin_laporan') }}">
+<span class="material-symbols-outlined">assessment</span>
+<p class="text-sm font-medium leading-normal">Laporan Sistem</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800" href="{{ url_for('upload_dataset') }}">
+<span class="material-symbols-outlined text-slate-800 dark:text-slate-200">upload_file</span>
+<p class="text-sm font-medium leading-normal">Upload Dataset</p>
+</a>
+<!-- Kelola Admin -->
+<a
+  class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+  href="{{ url_for('admin_manage_admin') }}"
+>
+  <span class="material-symbols-outlined text-slate-800 dark:text-slate-200">group</span>
+  <p class="text-sm font-medium leading-normal">Kelola Admin</p>
+</a>
+
+</nav>
+</div>
+<div class="mt-auto flex flex-col gap-1">
+    <a class="flex items-center gap-3 rounded-lg px-3 py-2 text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20" href="{{ url_for('logout') }}">
+        <span class="material-symbols-outlined text-red-600 dark:text-red-400">logout</span>
+        <p class="text-sm font-medium leading-normal">Logout</p>
+    </a>
+    
+</div>
+</aside>
+<main class="flex-1 overflow-y-auto ml-64">
+<div class="p-4 sm:p-6 lg:p-8">
+<div class="mx-auto max-w-7xl">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex flex-col gap-1">
+<h1 class="text-slate-900 dark:text-white text-3xl font-bold leading-tight tracking-tight">Laporan Sistem</h1>
+<p class="text-slate-500 dark:text-slate-400 text-base font-normal leading-normal">Kelola dan tinjau laporan masalah yang dikirimkan oleh pengguna.</p>
+</div>
+</div>
+<div class="mt-8">
+   <div class="flex flex-wrap items-center justify-between gap-4 p-4 border-b border-slate-200 dark:border-slate-800">
+
+    <!-- Search -->
+    <div class="flex items-center gap-2">
+        <input 
+            id="searchInput"
+            type="text" 
+            placeholder="Cari email / username..."
+            class="rounded-lg border px-3 py-2 text-sm bg-white dark:bg-slate-800 dark:text-white"
+        >
+        <button 
+            onclick="filterTable()"
+            class="px-4 py-2 bg-primary text-white rounded-lg text-sm">
+            Cari
+        </button>
+
+        <!-- Reset -->
+        <button 
+            onclick="resetTable()"
+            class="px-4 py-2 bg-slate-200 dark:bg-slate-700 rounded-lg text-sm text-slate-700 dark:text-white">
+            Reset
+        </button>
+    </div>
+
+    <!-- Sorting -->
+    <div>
+        <select
+            id="sortSelect"
+            onchange="sortTable()"
+            class="border rounded-lg px-3 py-2 text-sm bg-white dark:bg-slate-800 dark:text-white">
+            
+            <option value="">Urutkan</option>
+            <option value="asc">Tanggal ↑</option>
+            <option value="desc">Tanggal ↓</option>
+        </select>
+    </div>
+</div>
+<div class="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-background-dark/50">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead class="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-400">
+<tr>
+<th class="px-6 py-3 font-medium">Email</th>
+<th class="px-6 py-3 font-medium">Username</th>
+<th class="px-6 py-3 font-medium">Tanggal Laporan</th>
+<th class="px-6 py-3 font-medium">Deskripsi Permasalahan</th>
+<th class="px-6 py-3 font-medium">Status Laporan</th>
+<th class="px-6 py-3 font-medium text-center">Aksi</th>
+</tr>
+</thead>
+<tbody>
+    {% for item in laporan %}
+    <tr class="border-b border-slate-200 dark:border-slate-800">
+    
+        <td class="px-6 py-4 font-medium text-slate-900 dark:text-white">
+            {{ item.email }}
+        </td>
+    
+        <td class="px-6 py-4 text-slate-500 dark:text-slate-400">
+            {{ item.user.username }}
+        </td>
+    
+        <td class="px-6 py-4 text-slate-500 dark:text-slate-400">
+            {{ item.tanggal.strftime('%d %B %Y') }}
+        </td>
+    
+        <td class="px-6 py-4 text-slate-500 dark:text-slate-400">
+            {{ item.deskripsi_laporan }}
+        </td>
+    
+        <!-- ✅ DROPDOWN UPDATE STATUS -->
+        <td class="px-6 py-4">
+            <form method="POST" action="{{ url_for('update_laporan', id_laporan=item.id_laporan) }}">
+                <select name="status" onchange="this.form.submit()"
+                    class="rounded-full border text-xs px-3 py-1
+                    {% if item.status == 'Baru' %} bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300
+                    {% elif item.status == 'Diproses' %} bg-yellow-100 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-300
+                    {% else %} bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300
+                    {% endif %}">
+                    <option value="Baru" {% if item.status == 'Baru' %}selected{% endif %}>Baru</option>
+                    <option value="Diproses" {% if item.status == 'Diproses' %}selected{% endif %}>Diproses</option>
+                    <option value="Selesai" {% if item.status == 'Selesai' %}selected{% endif %}>Selesai</option>
+                </select>
+            </form>
+        </td>
+    
+        <!-- Delete -->
+        <td class="px-6 py-4 text-center">
+            <a href="{{ url_for('hapus_laporan', id_laporan=item.id_laporan) }}"
+               class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200">
+                <span class="material-symbols-outlined text-xl">delete</span>
+            </a>
+        </td>
+    
+    </tr>
+    {% endfor %}
+    </tbody>
+ 
+</table>
+</div>
+<div class="flex items-center justify-between border-t border-slate-200 p-4 dark:border-slate-800">
+<p class="text-sm text-slate-500 dark:text-slate-400">Showing 1 to 6 of 15 entries</p>
+<div class="flex items-center gap-2">
+<button class="inline-flex h-8 items-center justify-center rounded border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:pointer-events-none disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">Previous</button>
+<button class="inline-flex h-8 items-center justify-center rounded border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:pointer-events-none disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">Next</button>
+<div class="flex items-center justify-between border-t border-slate-200 p-4 dark:border-slate-800">
+    <p class="text-sm text-slate-500 dark:text-slate-400">
+        Showing {{ pagination.page }} of {{ pagination.pages }} pages
+    </p>
+
+    <div class="flex items-center gap-2">
+        {% if pagination.has_prev %}
+            <a href="{{ url_for('admin_laporan', page=pagination.prev_num) }}"
+               class="inline-flex h-8 items-center justify-center rounded border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+                Previous
+            </a>
+        {% endif %}
+
+        {% if pagination.has_next %}
+            <a href="{{ url_for('admin_laporan', page=pagination.next_num) }}"
+               class="inline-flex h-8 items-center justify-center rounded border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+                Next
+            </a>
+        {% endif %}
+    </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+    function filterTable() {
+        const keyword = document.getElementById("searchInput").value.toLowerCase();
+        const rows = document.querySelectorAll("tbody tr");
+    
+        rows.forEach(row => {
+            const email = row.children[0].innerText.toLowerCase();
+            const username = row.children[1].innerText.toLowerCase();
+    
+            if (email.includes(keyword) || username.includes(keyword)) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+        });
+    }
+    
+    function resetTable() {
+        document.getElementById("searchInput").value = "";
+        document.getElementById("sortSelect").value = "";
+        const rows = document.querySelectorAll("tbody tr");
+    
+        rows.forEach(row => row.style.display = "");
+    }
+    
+    function sortTable() {
+        const option = document.getElementById("sortSelect").value;
+        const tbody = document.querySelector("tbody");
+        const rows = Array.from(tbody.querySelectorAll("tr"));
+    
+        rows.sort((a, b) => {
+            const dateA = new Date(a.children[2].innerText);
+            const dateB = new Date(b.children[2].innerText);
+    
+            if (option === "asc") return dateA - dateB;
+            if (option === "desc") return dateB - dateA;
+            return 0;
+        });
+    
+        rows.forEach(row => tbody.appendChild(row));
+    }
+    </script>
+    
+</body></html>

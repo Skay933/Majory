@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Majory - Rekomendasi Jurusan</title>
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#1d4ed8",
+              "background-light": "#f8fafc",
+              "background-dark": "#0f172a",
+            },
+            fontFamily: {
+              display: ["Poppins", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+
+      .fade-slide {
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+      .fade-slide.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+
+  <body class="bg-background-light dark:bg-background-dark">
+    <!-- Header -->
+    <header
+      class="py-4 px-4 sm:px-6 lg:px-8 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center bg-white dark:bg-slate-900 relative"
+    >
+      <h1 class="text-2xl font-bold text-primary">Majory</h1>
+
+      <!-- User Icon Button -->
+      <button id="userMenuBtn" class="relative">
+        <span
+          class="material-icons text-4xl text-gray-700 dark:text-gray-200 cursor-pointer"
+        >
+          account_circle
+        </span>
+      </button>
+
+      <!-- Dropdown Menu -->
+      <div
+        id="userMenu"
+        class="fade-slide hidden absolute right-4 top-16 w-56 bg-white dark:bg-slate-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-lg py-3 z-50"
+      >
+        <a
+          href="{{ url_for('riwayat') }}"
+          class="block px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-700"
+        >
+          Melihat Riwayat
+        </a>
+        <a
+          href="{{ url_for('ubah_password') }}"
+          class="block px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-700"
+        >
+          Ubah Password
+        </a>
+        <a
+          href="{{ url_for('logout') }}"
+          class="block px-4 py-2 text-red-600 font-semibold hover:bg-red-50 dark:hover:bg-slate-700"
+        >
+          Logout
+        </a>
+      </div>
+    </header>
+
+    <main class="py-12 px-4 sm:px-6 lg:px-8">
+      <!-- Penjelasan -->
+      <section class="mt-12 text-center max-w-4xl mx-auto">
+        <p class="text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+          Web Majory adalah sistem rekomendasi jurusan perguruan tinggi yang
+          membantu calon mahasiswa menemukan jurusan yang sesuai dengan minat
+          mereka. Sistem ini menggunakan metode TF-IDF dan Cosine Similarity
+          untuk mencocokkan minat pengguna dengan profil jurusan yang tersedia.
+          Cukup dengan memasukkan kata kunci atau minat, pengguna akan
+          mendapatkan rekomendasi jurusan yang paling relevan. Web Majory dapat
+          diakses langsung tanpa registrasi, sehingga mudah, cepat, dan praktis
+          digunakan.
+        </p>
+      </section>
+
+      <!-- Form Input Minat -->
+      <section class="mt-16 py-12 bg-gray-100 dark:bg-slate-800 rounded-xl">
+        <div class="max-w-3xl mx-auto text-center px-4">
+          <h3 class="text-2xl font-bold mb-6 text-gray-900 dark:text-white">
+            PILIH JURUSAN MASIH BINGUNG?
+          </h3>
+
+          <form
+            action="{{ url_for('rekomendasi') }}"
+            method="POST"
+            class="flex gap-3 bg-white dark:bg-slate-700 p-3 rounded-lg shadow-md border border-gray-300 dark:border-gray-600"
+          >
+            <input
+              type="text"
+              name="minat"
+              placeholder="Tulis minatmu (misal: desain, teliti)"
+              class="w-full bg-transparent border-none focus:ring-0 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
+            />
+
+            <button
+              type="submit"
+              class="bg-red-600 text-white font-semibold py-2 px-6 rounded-md flex items-center space-x-2 hover:bg-red-800 transition-colors duration-300"
+            >
+              <span class="material-icons text-lg">search</span>
+              <span>Cari</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Hasil Rekomendasi -->
+      <section class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+          <h3
+            class="text-2xl font-bold text-center mb-8 text-gray-900 dark:text-white"
+          >
+            Rekomendasi Jurusan Untukmu
+          </h3>
+
+          {% if rekomendasi is not none %}
+          <div class="space-y-4 animate-fade-in">
+            {% for index, row in rekomendasi.iterrows() %}
+
+            <div
+              class="bg-white dark:bg-slate-800 p-5 rounded-xl shadow-md border border-gray-200 dark:border-gray-700 transition transform hover:-translate-y-1 hover:shadow-lg"
+            >
+              <div class="flex items-center justify-between">
+                <h4 class="text-xl font-semibold text-primary">
+                  {{ row.jurusan }}
+                </h4>
+
+                <!-- Score bulat -->
+                <div
+                  class="w-12 h-12 flex items-center justify-center rounded-full bg-primary/10 border border-primary text-primary font-bold"
+                >
+                  {{ "%.2f"|format(row.final_score) }}
+                </div>
+              </div>
+
+              <!-- Progress Bar Final Score -->
+              <div class="mt-4">
+                <div
+                  class="flex justify-between mb-1 text-xs text-gray-500 dark:text-gray-400"
+                >
+                  <span>Final Score</span>
+                  <span>{{ "%.0f"|format(row.final_score * 100) }}%</span>
+                </div>
+
+                <div
+                  class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"
+                >
+                  <div
+                    class="h-3 bg-primary rounded-full transition-all duration-500"
+                    style="width: {{ row.final_score * 100 }}%;"
+                  ></div>
+                </div>
+              </div>
+            </div>
+
+            {% endfor %}
+          </div>
+          {% else %}
+          <p class="text-center text-gray-500 dark:text-gray-300">
+            Belum ada rekomendasi. Silakan isi minat terlebih dahulu.
+          </p>
+          {% endif %}
+        </div>
+      </section>
+
+      <section class="pb-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <a
+            class="inline-block bg-red-600 text-white font-bold py-3 px-8 rounded-lg shadow-lg hover:bg-red-700 transition-colors duration-300 transform hover:scale-105"
+            href="{{ url_for('lapor_kendala') }}"
+          >
+            Request, Kritik, dan Saran
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white">
+      <div class="max-w-6xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div class="col-span-1 md:col-span-2 space-y-4">
+            <h4 class="text-xl font-bold">Majory</h4>
+            <p class="text-blue-200 text-sm">
+              Panduan memilih jurusan untuk karir masa depanmu.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-12 text-center border-t border-blue-800 pt-6">
+          <p class="text-xs text-blue-300">Copyright © 2025 Majory</p>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const userBtn = document.getElementById("userMenuBtn");
+      const menu = document.getElementById("userMenu");
+
+      userBtn.addEventListener("click", () => {
+        if (menu.classList.contains("hidden")) {
+          menu.classList.remove("hidden");
+          requestAnimationFrame(() => {
+            menu.classList.add("show");
+          });
+        } else {
+          menu.classList.remove("show");
+          setTimeout(() => menu.classList.add("hidden"), 200);
+        }
+      });
+
+      // Klik di luar menu → tutup
+      document.addEventListener("click", (e) => {
+        if (!userBtn.contains(e.target) && !menu.contains(e.target)) {
+          if (!menu.classList.contains("hidden")) {
+            menu.classList.remove("show");
+            setTimeout(() => menu.classList.add("hidden"), 200);
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

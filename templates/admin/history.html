@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Majory Admin - Riwayat Rekomendasi</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#3B82F6", // Updated to blue #3B82F6
+              "background-light": "#f5f6f8",
+              "background-dark": "#101622",
+            },
+            fontFamily: {
+              display: ["Lexend", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+    </style>
+  </head>
+  <body class="font-display bg-background-light dark:bg-background-dark">
+    <div class="relative flex min-h-screen w-full">
+      <aside
+        class="fixed top-0 left-0 z-50 flex h-screen w-64 flex-col border-r border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-background-dark/50"
+      >
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center gap-3 px-3">
+            <div
+              class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+              data-alt="Majory logo with abstract shapes"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC5Yus64TbGKzGrNL_wzvxgOXZXN6gxzqJVkiFA6ch7hgNFfvX2wQaGJS7ucUA8L0YDRXOzSzfA93HymxZf45OHrAkpxIomFY8KChAYon5j_5Ap_YG087NYTRPiJHYyYj1Tfv6Q1VUMHDI2FVHuxxhkjj-9xVodvD5f1X1oXDZdiZAZqp7Jtpc0DYWB0mUKnktV4qqnY1DPlzbn_lEwld5xzdCFD_wJHqJnnoboNn3vGuyoQYwpWR1tbmBko5I07G9UdVIsysKSl9Mr');
+              "
+            ></div>
+            <div class="flex flex-col">
+              <h1
+                class="text-slate-900 dark:text-white text-base font-medium leading-normal"
+              >
+                Majory
+              </h1>
+              <p
+                class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal"
+              >
+                Admin Panel
+              </p>
+            </div>
+          </div>
+          <nav class="mt-4 flex flex-col gap-2">
+            <a
+              class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+              href="{{ url_for('admin_dashboard') }}"
+            >
+              <span
+                class="material-symbols-outlined text-slate-800 dark:text-slate-200"
+                >dashboard</span
+              >
+              <p class="text-sm font-medium leading-normal">Dashboard</p>
+            </a>
+            <a
+              class="flex items-center gap-3 rounded-lg bg-primary/20 px-3 py-2 text-primary dark:bg-primary/30"
+              href="{{ url_for('admin_history') }}"
+            >
+              <span class="material-symbols-outlined">history</span>
+              <p class="text-sm font-medium leading-normal">
+                Riwayat Rekomendasi
+              </p>
+            </a>
+            <a
+              class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+              href="{{ url_for('admin_laporan') }}"
+            >
+              <span
+                class="material-symbols-outlined text-slate-800 dark:text-slate-200"
+                >assessment</span
+              >
+              <p class="text-sm font-medium leading-normal">Laporan Sistem</p>
+            </a>
+            <a
+              class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+              href="{{ url_for('upload_dataset') }}"
+            >
+              <span
+                class="material-symbols-outlined text-slate-800 dark:text-slate-200"
+                >upload_file</span
+              >
+              <p class="text-sm font-medium leading-normal">Upload Dataset</p>
+            </a>
+            <!-- Kelola Admin -->
+            <a
+              class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+              href="{{ url_for('admin_manage_admin') }}"
+            >
+              <span
+                class="material-symbols-outlined text-slate-800 dark:text-slate-200"
+                >group</span
+              >
+              <p class="text-sm font-medium leading-normal">Kelola Admin</p>
+            </a>
+          </nav>
+        </div>
+        <div class="mt-auto flex flex-col gap-1">
+          <a
+            class="flex items-center gap-3 rounded-lg px-3 py-2 text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20"
+            href="{{ url_for('logout') }}"
+          >
+            <span
+              class="material-symbols-outlined text-red-600 dark:text-red-400"
+              >logout</span
+            >
+            <p class="text-sm font-medium leading-normal">Logout</p>
+          </a>
+        </div>
+      </aside>
+      <main class="flex-1 overflow-y-auto ml-64">
+        <div class="p-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-slate-900 dark:text-white text-3xl font-bold">
+                Riwayat Rekomendasi
+              </h1>
+              <p class="text-slate-500 dark:text-slate-400">
+                Lihat riwayat rekomendasi jurusan untuk semua pengguna.
+              </p>
+            </div>
+          </div>
+
+          <!-- FILTER FORM -->
+          <form method="GET" class="mt-6 flex flex-wrap gap-3 items-center">
+            <input
+              type="text"
+              name="search"
+              placeholder="Cari nama pengguna..."
+              value="{{ search }}"
+              class="rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            />
+
+            <input
+              type="date"
+              name="date"
+              value="{{ filter_date }}"
+              class="rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            />
+
+            <!-- Tombol Filter -->
+            <button
+              class="flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-white"
+            >
+              <span class="material-symbols-outlined">filter_list</span>
+              Filter
+            </button>
+
+            <!-- 🔥 Tombol Reset -->
+            <a
+              href="{{ url_for('admin_history') }}"
+              class="flex h-10 items-center gap-2 rounded-lg bg-slate-300 px-4 text-slate-800 hover:bg-slate-400 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600"
+            >
+              <span class="material-symbols-outlined">restart_alt</span>
+              Reset
+            </a>
+          </form>
+
+          <!-- TABLE -->
+          <div
+            class="mt-6 rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-background-dark/50"
+          >
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead
+                  class="border-b border-slate-200 bg-slate-50 uppercase text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-400"
+                >
+                  <tr>
+                    <th class="px-6 py-3 font-medium">Nama</th>
+                    <th class="px-6 py-3 font-medium">Tanggal</th>
+                    <th class="px-6 py-3 font-medium">Minat</th>
+                    <th class="px-6 py-3 font-medium">Rekomendasi Jurusan</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {% for r in riwayat %}
+                  <tr class="border-b border-slate-200 dark:border-slate-800">
+                    <td
+                      class="px-6 py-4 font-medium text-slate-900 dark:text-white"
+                    >
+                      {{ r.user.user_name }}
+                    </td>
+                    <td class="px-6 py-4 text-slate-500 dark:text-slate-400">
+                      {{ r.tanggal.strftime("%d %B %Y") }}
+                    </td>
+                    <td class="px-6 py-4 text-slate-500 dark:text-slate-400">
+                      {{ r.input_minat }}
+                    </td>
+                    <td class="px-6 py-4 text-slate-500 dark:text-slate-400">
+                      {{ r.jurusan_rel.jurusan }}
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+
+            <!-- PAGINATION -->
+            <div
+              class="flex items-center justify-between border-t border-slate-200 p-4 dark:border-slate-800"
+            >
+              <p class="text-sm text-slate-500 dark:text-slate-400">
+                Showing {{ pagination.page }} of {{ pagination.pages }}
+              </p>
+
+              <div class="flex gap-2">
+                <!-- Previous -->
+                {% if pagination.has_prev %}
+                <a
+                  href="{{ url_for('admin_history', page=pagination.prev_num, search=search, date=filter_date) }}"
+                  class="inline-flex h-8 items-center justify-center rounded border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                >
+                  Previous
+                </a>
+                {% else %}
+                <button
+                  disabled
+                  class="inline-flex h-8 items-center justify-center rounded border border-slate-300 bg-gray-200 px-3 text-sm opacity-50 dark:bg-slate-700"
+                >
+                  Previous
+                </button>
+                {% endif %}
+
+                <!-- Next -->
+                {% if pagination.has_next %}
+                <a
+                  href="{{ url_for('admin_history', page=pagination.next_num, search=search, date=filter_date) }}"
+                  class="inline-flex h-8 items-center justify-center rounded border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                >
+                  Next
+                </a>
+                {% else %}
+                <button
+                  disabled
+                  class="inline-flex h-8 items-center justify-center rounded border border-slate-300 bg-gray-200 px-3 text-sm opacity-50 dark:bg-slate-700"
+                >
+                  Next
+                </button>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

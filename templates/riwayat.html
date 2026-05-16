@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Riwayat Rekomendasi - Majory</title>
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#1d4ed8",
+              "background-light": "#f8fafc",
+              "background-dark": "#0f172a",
+            },
+            fontFamily: {
+              display: ["Poppins", "sans-serif"],
+            },
+            keyframes: {
+              fade: { from: { opacity: 0 }, to: { opacity: 1 } },
+            },
+            animation: { fade: "fade 0.5s ease-out" },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+    </style>
+  </head>
+
+  <body class="bg-background-light dark:bg-background-dark">
+    <!-- Header -->
+    <header
+      class="py-4 px-6 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center bg-white dark:bg-slate-900"
+    >
+      <h1 class="text-2xl font-bold text-primary">Majory</h1>
+      <a
+        href="{{ url_for('dashboard') }}"
+        class="bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg shadow hover:bg-blue-700 transition"
+      >
+        Kembali
+      </a>
+    </header>
+
+    <main class="py-12 px-4 sm:px-6 lg:px-8 animate-fade">
+      <div class="max-w-4xl mx-auto">
+        <h2
+          class="text-2xl font-bold text-center mb-8 text-gray-900 dark:text-white"
+        >
+          Riwayat Rekomendasi
+        </h2>
+
+        {% if history %}
+        <div class="space-y-4">
+          {% for item in history %}
+          <div
+            class="bg-white dark:bg-slate-800 p-5 rounded-xl shadow-md border border-gray-300 dark:border-gray-700"
+          >
+            <h3 class="text-xl font-semibold text-primary">
+              {{ item.jurusan_rel.jurusan }}
+            </h3>
+
+            <p class="text-gray-600 dark:text-gray-300 mt-1 text-sm">
+              Minat yang dimasukkan:
+              <span class="font-medium">{{ item.input_minat }}</span>
+            </p>
+
+            <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">
+              Tanggal: {{ item.tanggal.strftime('%d %B %Y %H:%M') }}
+            </p>
+          </div>
+          {% endfor %}
+        </div>
+
+        {% else %}
+        <p class="text-center text-gray-600 dark:text-gray-300">
+          Belum ada riwayat rekomendasi.
+        </p>
+        {% endif %}
+      </div>
+    </main>
+  </body>
+</html>
